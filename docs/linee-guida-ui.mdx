@@ -1,0 +1,253 @@
+---
+title: Linee guida UI · Portfolio Alessia Cattozzo
+description: Regole di design, interazione e accessibilità stabilite per il portfolio.
+updated: 2026-12-12
+---
+
+# Linee guida UI
+
+Questo documento raccoglie le decisioni di design prese finora per il portfolio.
+Vale per la landing page (`index.html`), per le pagine progetto (`progetti/*.html`) e per ogni pagina futura.
+I valori di riferimento sono definiti come variabili CSS in cima a `css/style.css`: in caso di dubbio, il codice è la fonte di verità.
+
+---
+
+## 1. Principi
+
+1. **Leggero e senza dipendenze.** Solo HTML, CSS e JavaScript nativi: nessun framework, libreria, CDN o font esterno.
+2. **Coerenza tra componenti.** Lo stesso comportamento significa sempre la stessa cosa in tutto il sito.
+3. **Reagisce al mouse solo ciò che è cliccabile.** Gli elementi informativi restano fermi all'hover.
+4. **Il JavaScript è un miglioramento, non un requisito.** Se lo script non si carica, tutti i contenuti restano visibili e leggibili.
+5. **Accessibilità come vincolo di progetto.** Ogni testo rispetta il contrasto WCAG AA e il movimento si riduce per chi lo chiede.
+6. **Niente dati di contatto personali.** Il sito è pubblico su GitHub Pages.
+
+---
+
+## 2. Colori
+
+### Palette
+
+| Token | Valore | Uso |
+|---|---|---|
+| `--navy-900` | `#07123f` | Footer, sottotitolo dell'hero |
+| `--navy-800` | `#0b1a5c` | Titoli dell'hero e delle pagine progetto, menu, numeri dell'Approccio |
+| `--blue-600` | `#2341d9` | Link, voce di menu attiva, scheda selezionata, etichette "lavoro" |
+| `--blue-500` | `#3b5bff` | Contorno del focus da tastiera |
+| `--violet-400` | `#8c7bff` | Solo all'interno del gradiente del brand |
+| `--cyan-400` | `#00d5ff` | Gradiente del brand, link "Torna su" sul footer scuro. **Mai come testo su fondo chiaro** |
+| `--cyan-700` | `#0a7fb8` | Variante scura del ciano per testi su fondo chiaro (fine del motto dell'Approccio) |
+| `--coral-500` | `#c2304c` | Etichette "Formazione" della timeline |
+| `#7a4fe0` | — | Etichette "Progetto universitario" della timeline |
+
+### Neutri
+
+| Token | Valore | Uso |
+|---|---|---|
+| `--ink` | `#141a33` | Testo principale e titoli di sezione |
+| `--ink-soft` | `#4a5170` | Testo di corpo nelle card e nei paragrafi |
+| `--ink-muted` | `#5f6684` | Date, didascalie, note, testi secondari |
+| `--line` | `#e3e6f3` | Bordi di card e separatori |
+| `--bg` | `#f4f5fc` | Sfondo delle sezioni alternate |
+| `--surface` | `#ffffff` | Card e sezioni bianche |
+
+Le sezioni della landing alternano `--bg` e `--surface` per separarsi senza linee divisorie.
+
+### Gradiente del brand
+
+`--grad-brand`: blu `--blue-600` → viola `--violet-400` → ciano `--cyan-400`, inclinato a 120°.
+
+È il filo conduttore visivo del sito. Si usa per:
+
+- la **barra di avanzamento** sotto l'header;
+- la **sottolineatura delle voci di menu** all'hover;
+- le **barre delle card dell'Approccio**, che mostrano tre tratti consecutivi dello stesso gradiente.
+
+Non va usato come colore di testo su fondo chiaro: il tratto ciano non ha contrasto sufficiente.
+
+---
+
+## 3. Tipografia
+
+- **Famiglia:** solo font di sistema (`Avenir Next`, `Avenir`, `Segoe UI`, `Helvetica Neue`, `system-ui`…). Nessun web font.
+- **Corpo del testo:** 17 px (`1.0625rem`), interlinea 1,65.
+- **Titoli:** peso 700, spaziatura tra lettere negativa (da `-.01em` a `-.035em`, più stretta quanto più grande è il testo).
+- **Dimensioni fluide:** i titoli usano `clamp()` per scalare con lo schermo.
+- **Dimensione minima: 12 px** (`.75rem`), anche per etichette in maiuscolo.
+- **Etichette in maiuscolo** (tipi nella timeline, campi nei riquadri delle pagine progetto): 12 px, peso 700, spaziatura `.14em`.
+- **Lunghezza delle righe:** paragrafi entro 52–70 caratteri (`max-width` in `ch`).
+
+| Elemento | Dimensione |
+|---|---|
+| Titolo dell'hero | da 2,4 a 4,6 rem |
+| Motto dell'Approccio | da 2 a 3,8 rem |
+| Titoli di sezione | da 1,9 a 2,6 rem |
+| Titoli delle card | 1,05–1,15 rem |
+| Link nelle card | 0,88 rem, peso 600 |
+
+### Contenuti testuali
+
+- **Nessuna etichetta sopra i titoli** di sezione, delle card dei progetti o delle pagine progetto: sono ridondanti.
+- **Eccezione:** le card della timeline mantengono l'etichetta del tipo ("Formazione", "Tirocinio"…), perché distingue la natura di ogni tappa.
+
+---
+
+## 4. Layout
+
+- **Contenitore:** larghezza massima 1120 px, margini laterali fluidi (da 1,25 a 2,5 rem).
+- **Angoli:** 10 px (piccoli elementi), 18 px (card), 28 px (immagini grandi). Etichette e schede sono a pillola.
+- **Ombre:** tre livelli (`--shadow-sm`, `--shadow`, `--shadow-lg`) tinti di blu notte, mai neri.
+
+### Sezioni della landing a tutto schermo
+
+- Ogni sezione della landing **riempie esattamente uno schermo**, su desktop, tablet e telefoni.
+- **Eccezione: "Il mio percorso"**, che è più lunga e si scorre verso il basso.
+- Spaziature, foto, card e il motto si adattano all'**altezza** della finestra (unità `vh`/`svh`), non solo alla larghezza.
+- Su schermi stretti e bassi i contenuti si compattano (foto più piccola, card dell'Approccio con il numero a sinistra del titolo) invece di uscire dallo schermo.
+- Il padding superiore di ogni sezione include l'altezza dell'header, così i link del menu portano l'inizio della sezione esattamente in cima allo schermo.
+- Se il contenuto non può stare in uno schermo (finestre più basse di circa 640 px, testo ingrandito), la sezione si allunga: **non si taglia mai il contenuto**.
+
+### Punti di rottura
+
+| Larghezza | Cambiamento |
+|---|---|
+| ≤ 960 px | Card dei progetti in colonna |
+| ≤ 820 px | Chi sono e Approccio in colonna, layout compatti |
+| ≤ 760 px | Menu a tendina, timeline con data sopra la card, velo chiaro nell'hero |
+| altezza ≤ 780 px (con larghezza ≤ 820 px) | Ulteriore compattazione per telefoni bassi |
+
+---
+
+## 5. Componenti
+
+### Header
+
+- Fisso in alto, alto 68 px.
+- **Sfondo chiaro** semitrasparente con sfocatura (`rgba(255,255,255,.82)` + `backdrop-filter`).
+- Nella landing, **solo con JavaScript attivo e solo in cima alla pagina**, diventa trasparente sopra l'hero; torna chiaro appena si scorre. Senza JavaScript resta sempre chiaro.
+- Nelle pagine progetto è sempre chiaro.
+
+### Menu
+
+- **Hover:** sottolineatura col gradiente del brand che cresce da sinistra a destra. Solo su dispositivi con mouse o trackpad (`@media (hover: hover)`), perché sugli schermi touch resterebbe attiva dopo il tocco.
+- **Sezione corrente:** testo blu (`--blue-600`), **senza** sottolineatura, per non confondersi con l'hover. È attiva la sezione più in basso già arrivata al 45% dell'altezza dello schermo; sull'hero nessuna voce è attiva.
+- **Mobile:** menu a tendina con pulsante da 44 × 44 px, chiudibile con Esc o con un tocco fuori.
+
+### Barra di avanzamento
+
+- Linea di 3 px col gradiente del brand sul bordo inferiore dell'header, presente in tutte le pagine.
+- Si riempie da sinistra in proporzione allo scorrimento della pagina.
+
+### Hero
+
+- Immagine di sfondo a tutto schermo; titolo in `--navy-800`, sottotitolo in `--navy-900`.
+- **Un solo invito all'azione:** il pulsante circolare con freccia verso il basso, senza testo (per gli screen reader: "Scorri alla sezione Chi sono"). Porta a "Chi sono", rispettando l'ordine naturale della pagina; ai progetti si arriva dal menu.
+- La freccia pulsa lentamente verso il basso.
+- Su schermi stretti un velo bianco leggero dietro al testo mantiene il contrasto sopra l'immagine.
+
+### Card dei progetti
+
+- L'intera card è un link.
+- **Hover:** la card si solleva, l'ombra cresce, l'immagine si ingrandisce leggermente (`scale(1.06)`). **Stesso effetto per tutte le card**, senza rotazioni o varianti.
+- Immagini **PNG con sfondo trasparente**, così si fondono con il bianco della card.
+- **Il soggetto riempie l'immagine.** Il file usato nella card va ritagliato attorno al soggetto, senza fondo vuoto ai lati (`nutella-vegan-card.png`, `newspapers-card.png`, `earth-card.png`). Se il ritaglio taglierebbe parti riconoscibili del soggetto, su desktop si può usare una versione più larga, le cui parti in eccesso sporgono verso il testo sfumando nel bianco (come `newspapers-card-wide.png`). Se invece la parte in eccesso finirebbe sopra il testo (come per il barattolo di Nutella, alto quanto la card), il soggetto si mostra intero dentro la colonna, appoggiato al bordo destro, anche se risulta un po' più piccolo: **meglio intero che tagliato**, così tutte le immagini occupano la stessa area percepita e restano centrate quando le card si impilano.
+- Su schermi stretti l'immagine occupa il lato destro, **appoggiata al bordo destro della card**, e l'altezza della card dipende dal testo, non dall'immagine.
+
+### Link nelle card (`.card-link`)
+
+Da usare per ogni link testuale dentro una card, in tutte le pagine:
+
+```html
+<a class="card-link" href="...">Scopri il progetto <span aria-hidden="true">→</span></a>
+```
+
+- Testo blu, 0,88 rem, peso 600, **sempre visibile**.
+- **Sottolineatura solo all'hover** (e al focus da tastiera), che compare **in dissolvenza** in 0,3 secondi.
+- La linea è **continua dal testo alla freccia compresa**, senza interruzioni nello spazio.
+- Nessun'altra animazione: la freccia non si sposta.
+- Nelle card interamente cliccabili (come quelle dei progetti) la sottolineatura appare passando su qualsiasi punto della card.
+
+### Card dell'Approccio
+
+- Card informative, **non cliccabili**: nessun effetto all'hover.
+- In fondo a ogni card c'è una barra di 4 px. Le tre barre sono **tre tratti consecutivi di un unico gradiente**, per indicare che le tre azioni fanno parte dello stesso metodo.
+- Le barre si riempiono **quando la sezione entra nello schermo**, una sola volta, in sequenza continua 1 → 2 → 3: la prima accelera, la seconda procede costante, la terza rallenta (0,6 s ciascuna, dopo 0,5 s).
+- Il motto "Comprendere. Progettare. Coinvolgere." ha un gradiente che scorre all'ingresso e termina su `--cyan-700`.
+
+### Competenze
+
+- Schede (Design, Marketing, Strumenti) accessibili da tastiera con le frecce ←/→, Home e Fine.
+- Le etichette delle competenze sono **informative: nessun effetto all'hover**.
+
+### Timeline del Percorso
+
+- **Sempre verticale**, su tutti gli schermi. La disposizione orizzontale è stata provata e scartata.
+- Data a sinistra (sopra la card su mobile), pallino sulla linea, card a destra.
+- Card **non cliccabili**: nessun effetto all'hover, nemmeno sul pallino. Solo i link interni (`.card-link`) reagiscono.
+- Colori delle etichette per tipo: corallo per la formazione, viola per i progetti universitari, blu per le esperienze di lavoro.
+
+### Footer
+
+- Sfondo `--navy-900` con un alone ciano decorativo.
+- Testo bianco; il link "Torna su" è in `--cyan-400`, che sul fondo scuro ha contrasto alto.
+
+---
+
+## 6. Interazione e movimento
+
+### Regola generale
+
+| Elemento | Reagisce all'hover? |
+|---|---|
+| Voci di menu | Sì: sottolineatura col gradiente |
+| Card dei progetti | Sì: sollevamento + zoom dell'immagine |
+| Link nelle card | Sì: sottolineatura in dissolvenza |
+| Pulsante di scorrimento dell'hero | Sì: sfondo più chiaro |
+| Card "Precedente / Successivo" nelle pagine progetto | Sì: sollevamento |
+| Schede delle competenze | Sì: il testo si scurisce |
+| Link testuali fuori dalle card ("Torna su", "Tutti i progetti") | Sì: sottolineatura immediata |
+| Card dell'Approccio | **No** |
+| Card e pallini della timeline | **No** |
+| Etichette delle competenze | **No** |
+
+### Animazioni
+
+- **Comparsa allo scroll:** gli elementi entrano con dissolvenza e leggero spostamento verso l'alto (0,8 s), con un piccolo sfasamento tra elementi fratelli.
+- **Curva standard:** `--ease` = `cubic-bezier(.2, .7, .2, 1)`.
+- **Animazioni legate allo scroll** (barre dell'Approccio, motto) partono una sola volta.
+- **Movimento ridotto:** con `prefers-reduced-motion: reduce` animazioni e transizioni si annullano e lo scorrimento fluido si disattiva.
+
+---
+
+## 7. Accessibilità
+
+- **Contrasto WCAG AA:** almeno 4,5:1 per il testo normale, 3:1 per titoli grandi (≥ 24 px, o ≥ 18,7 px in grassetto).
+- **Testi su immagini o gradienti** vanno verificati campionando lo sfondo reale a più formati (mobile, tablet, desktop), non solo un colore medio.
+- **Valori misurati** dopo l'ultima revisione: sottotitolo dell'hero su mobile ≥ 5,70:1, testi secondari 5,19:1, etichette "Formazione" 5,50:1, fine del motto 4,07:1 (titolo grande).
+- **Dimensione minima del testo:** 12 px.
+- **Focus da tastiera** sempre visibile: contorno blu di 3 px.
+- **Link "Vai al contenuto"** come primo elemento di ogni pagina.
+- **Icone decorative** (frecce, chevron) con `aria-hidden="true"`; i controlli senza testo hanno un `aria-label`.
+- **Immagini:** testo alternativo descrittivo per le immagini di contenuto, `alt=""` per quelle decorative.
+- **Voce di menu attiva** segnalata con `aria-current="location"`.
+
+---
+
+## 8. Immagini
+
+- Salvate in `assets/img/`, **ottimizzate per il web** (indicativamente sotto i 300 KB; massimo 2000 px sul lato lungo).
+- **PNG trasparente** per le immagini delle card dei progetti; **JPG** per foto a tutto campo come l'hero.
+- Sempre con `width` e `height` nell'HTML per evitare salti del layout; `loading="lazy"` sotto la piega.
+- Gli originali ad alta risoluzione restano fuori dal sito.
+
+---
+
+## 9. Pagine future
+
+Per una nuova pagina o un nuovo componente:
+
+1. Riusa le variabili di `css/style.css`: niente colori, ombre o raggi scritti a mano.
+2. Link testuali dentro card → classe `card-link`.
+3. Effetti all'hover solo su elementi cliccabili.
+4. Niente etichette sopra i titoli.
+5. Verifica il contrasto di ogni nuovo testo, soprattutto su immagini e gradienti.
+6. Controlla che i contenuti restino visibili anche senza JavaScript.

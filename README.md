@@ -26,3 +26,11 @@ python3 -m http.server 8000
 Nelle pagine in `progetti/` i blocchi marcati `<!-- DA COMPLETARE -->` e i riquadri
 "Immagine in arrivo" sono segnaposto: sostituiscili con testi e immagini
 (salvate in `assets/img/`, idealmente sotto i 300 KB).
+
+## Link nelle card
+
+Ogni link testuale dentro una card usa la classe `card-link`, con la sottolineatura che compare in dissolvenza all'hover e arriva fino alla freccia:
+
+```html
+<a class="card-link" href="...">Scopri il progetto <span aria-hidden="true">→</span></a>
+```

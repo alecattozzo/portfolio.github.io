@@ -11,12 +11,13 @@
   --blue-600: #2341d9;
   --blue-500: #3b5bff;
   --cyan-400: #00d5ff;
+  --cyan-700: #0a7fb8;   /* variante scura del ciano, leggibile su fondo chiaro */
   --violet-400: #8c7bff;
-  --coral-500: #d9465f;
+  --coral-500: #c2304c;   /* scurito per contrasto AA (≥ 4,5:1) */
 
   --ink: #141a33;
   --ink-soft: #4a5170;
-  --ink-muted: #6b7290;
+  --ink-muted: #5f6684;   /* scurito per contrasto AA (≥ 4,5:1) */
   --line: #e3e6f3;
   --bg: #f4f5fc;
   --surface: #ffffff;
@@ -97,6 +98,24 @@ button { font: inherit; color: inherit; }
   color: var(--ink);
   margin-bottom: clamp(1rem, 3.5vh, 2.5rem);
 }
+
+/* ---------- Link testuali nelle card ----------
+   Da usare per ogni link dentro una card, in tutte le pagine:
+   <a class="card-link" href="...">Testo <span aria-hidden="true">→</span></a>
+   La sottolineatura compare in dissolvenza all'hover e copre testo, spazio e freccia. */
+.card-link {
+  display: inline-block;
+  font-size: .88rem; font-weight: 600; color: var(--blue-600);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: transparent;
+  transition: text-decoration-color .3s;
+}
+.card-link:hover,
+.card-link:focus-visible,
+.project-card:hover .card-link,
+.project-card:focus-visible .card-link { text-decoration-color: currentColor; }
 
 /* ---------- Header ---------- */
 /* Sfondo chiaro di base: resta visibile anche se il JavaScript non viene caricato.
@@ -196,6 +215,16 @@ button { font: inherit; color: inherit; }
   background: #1430b8 url("../assets/img/hero.jpg") center / cover no-repeat;
   overflow: hidden;
   isolation: isolate;
+}
+.hero::before {
+  /* velo chiaro dietro al testo su schermi stretti, dove l'immagine è più scura:
+     mantiene il sottotitolo sopra il contrasto AA */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+}
+@media (max-width: 760px) {
+  .hero::before {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, .25) 0%, rgba(255, 255, 255, .22) 64%, transparent 78%);
+  }
 }
 .hero::after {
   /* leggera vignettatura in basso per staccare il pulsante */
@@ -303,11 +332,7 @@ button { font: inherit; color: inherit; }
   padding: 1.5rem 0 1.5rem 1.5rem;
 }
 .project-card-title { font-size: 1.12rem; line-height: 1.3; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
-.project-card-more {
-  margin-top: .5rem; font-size: .85rem; font-weight: 600; color: var(--blue-600);
-  opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s var(--ease);
-}
-.project-card:hover .project-card-more, .project-card:focus-visible .project-card-more { opacity: 1; transform: none; }
+.project-card-more { align-self: flex-start; margin-top: .5rem; }
 .project-card-img {
   position: relative; z-index: 1;
   width: 100%; height: 100%;
@@ -317,7 +342,30 @@ button { font: inherit; color: inherit; }
 .project-card:hover .project-card-img { transform: scale(1.06); }
 
 .project-card--nutella .project-card-img { object-fit: cover; object-position: 30% center; }
-.project-card--editorial .project-card-img { object-position: right center; }
+/* Nutella, card affiancate: il barattolo è più largo della colonna all'altezza della card.
+   Riempiendola ne perdeva i lati; farlo sporgere coprirebbe il testo (il barattolo è alto
+   quanto la card, a differenza delle punte dei giornali). Viene quindi mostrato intero
+   nella colonna, appoggiato al bordo destro, con un po' di respiro sopra e sotto. */
+@media (min-width: 961px) {
+  .project-card--nutella .project-card-img { object-fit: contain; object-position: right center; }
+}
+/* Comunicazione editoriale: due ritagli della stessa pila.
+   - card impilate: newspapers-card.png, stretta sulla parte piena della pila;
+   - card affiancate: newspapers-card-wide.png, che include le punte dei fogli in basso a sinistra.
+     La parte piena riempie la colonna come nelle altre card; le punte sporgono
+     a sinistra, verso lo spazio libero accanto al testo, e sfumano nel bianco invece di essere tagliate. */
+.project-card-picture { display: contents; }
+.project-card--editorial .project-card-img { object-position: left center; }
+@media (min-width: 961px) {
+  .project-card--editorial .project-card-img {
+    position: absolute; top: 0; left: 56%;
+    width: auto; height: 100%; max-width: none;
+    transform: translateX(-12%);            /* 60 px su 500: la larghezza delle punte */
+    -webkit-mask-image: linear-gradient(to right, transparent 1%, #000 7%);
+    mask-image: linear-gradient(to right, transparent 1%, #000 7%);
+  }
+  .project-card--editorial:hover .project-card-img { transform: translateX(-12%) scale(1.06); }
+}
 .project-card--science .project-card-img { object-position: left center; }
 
 @media (max-width: 960px) {
@@ -326,8 +374,11 @@ button { font: inherit; color: inherit; }
   .project-card { display: block; min-height: clamp(130px, 19vh, 200px); }
   /* l'immagine non detta più l'altezza della card: occupa il lato destro */
   .project-card-body { height: 100%; min-height: inherit; padding: 1rem 46% 1rem 1.25rem; }
-  .project-card-img { position: absolute; top: 0; right: 0; width: 44%; height: 100%; }
-  .project-card-more { opacity: 1; transform: none; }
+  /* card impilate: tutte le immagini (ritagliate sul soggetto) toccano il bordo destro */
+  .project-card-img,
+  .project-card--nutella .project-card-img,
+  .project-card--editorial .project-card-img,
+  .project-card--science .project-card-img { position: absolute; top: 0; right: 0; width: 44%; height: 100%; object-position: right center; }
 }
 
 /* ---------- Approccio ---------- */
@@ -339,7 +390,7 @@ button { font: inherit; color: inherit; }
   margin-bottom: clamp(1.5rem, 5vh, 4rem);
 }
 .motto span {
-  background: linear-gradient(90deg, var(--navy-800) 0%, var(--navy-800) 50%, var(--blue-600) 75%, var(--cyan-400) 100%);
+  background: linear-gradient(90deg, var(--navy-800) 0%, var(--navy-800) 50%, var(--blue-600) 75%, var(--cyan-700) 100%);
   background-size: 200% 100%;
   background-position: 0 0;
   -webkit-background-clip: text; background-clip: text;
@@ -360,14 +411,26 @@ button { font: inherit; color: inherit; }
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
-  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
 }
+/* Barra in fondo alla card: le tre barre sono tre tratti di un unico gradiente
+   (come la barra di avanzamento) e si riempiono in sequenza continua 1 → 2 → 3,
+   quando le card entrano nello schermo. Non reagiscono al mouse: le card non sono cliccabili. */
 .step::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
-  background: var(--grad-brand); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease);
+  background: var(--grad-brand) 0% 0% / 300% 100% no-repeat;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .6s cubic-bezier(.5, 0, 1, 1) .5s;   /* parte accelerando */
 }
-.step:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-.step:hover::after { transform: scaleX(1); }
+.step:nth-child(2)::after {
+  background-position: 50% 0;
+  transition: transform .6s linear 1.1s;                      /* prosegue costante */
+}
+.step:nth-child(3)::after {
+  background-position: 100% 0;
+  transition: transform .6s cubic-bezier(0, 0, .3, 1) 1.7s;   /* rallenta alla fine */
+}
+.step.is-visible::after,
+html:not(.js) .step::after { transform: scaleX(1); }
 .step-num { display: block; font-size: clamp(2rem, 5vh, 2.6rem); line-height: 1; font-weight: 700; color: var(--navy-800); margin-bottom: clamp(.5rem, 2vh, 1rem); }
 .step-title { font-size: 1.15rem; font-weight: 700; margin-bottom: .5rem; }
 .step p { font-size: .95rem; color: var(--ink-soft); }
@@ -400,9 +463,7 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--line); border-radius: 999px;
   background: var(--surface);
   font-size: .95rem; font-weight: 500;
-  transition: border-color .25s, transform .25s var(--ease), box-shadow .25s;
 }
-.chips li:hover { border-color: rgba(59, 91, 255, .45); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
 
 @media (max-width: 820px) {
   .chips { display: flex; flex-wrap: wrap; gap: .6rem; }
@@ -432,30 +493,20 @@ button { font: inherit; color: inherit; }
   background: var(--surface); border: 3px solid var(--blue-600);
   box-shadow: 0 0 0 5px rgba(59, 91, 255, .14);
   transform: translateX(-50%);
-  transition: transform .3s var(--ease), background-color .3s;
 }
-.tl-item:hover::before { background: var(--blue-600); transform: translateX(-50%) scale(1.15); }
 .tl-date { text-align: right; font-size: .85rem; font-weight: 600; color: var(--ink-muted); padding-top: .2rem; }
 .tl-card {
   padding: 1.5rem 1.75rem;
   border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
-  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
 }
-.tl-item:hover .tl-card { transform: translateX(4px); box-shadow: var(--shadow); }
-.tl-tag { font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--coral-500); margin-bottom: .4rem; }
+.tl-tag { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--coral-500); margin-bottom: .4rem; }
 .tl-tag--project { color: #7a4fe0; }
 .tl-tag--work { color: var(--blue-600); }
 .tl-title { font-size: 1.08rem; line-height: 1.35; font-weight: 700; margin-bottom: .45rem; letter-spacing: -.01em; }
 .tl-card p:not(.tl-tag) { font-size: .93rem; color: var(--ink-soft); }
-.tl-link {
-  display: inline-flex; gap: .35rem; margin-top: .85rem;
-  font-size: .88rem; font-weight: 600; color: var(--blue-600); text-decoration: none;
-}
-.tl-link span { transition: transform .25s var(--ease); }
-.tl-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.tl-link:hover span { transform: translateX(4px); }
+.tl-card .card-link { margin-top: .85rem; }
 
 @media (max-width: 760px) {
   .timeline { --rail-x: 7px; }
@@ -548,8 +599,8 @@ button { font: inherit; color: inherit; }
 .project-hero-media--contain img { object-fit: contain; background: transparent; box-shadow: none; }
 
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-top: 2rem; }
-.facts div { padding: .9rem 1.1rem; border-radius: var(--radius-sm); background: rgba(255, 255, 255, .6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.facts dt { font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); }
+.facts div { padding: .9rem 1.1rem; border-radius: var(--radius-sm); background: rgba(255, 255, 255, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.facts dt { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
 .facts dd { margin: .2rem 0 0; font-weight: 600; font-size: .95rem; }
 
 .prose { max-width: 70ch; }
@@ -575,7 +626,7 @@ button { font: inherit; color: inherit; }
   background: var(--surface); text-decoration: none; transition: box-shadow .3s, transform .3s var(--ease);
 }
 .project-nav a:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
-.project-nav small { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); }
+.project-nav small { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); }
 .project-nav strong { font-size: 1.05rem; }
 .project-nav a:last-child { text-align: right; }
 

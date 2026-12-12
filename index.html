@@ -26,8 +26,8 @@
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Navigazione principale" data-nav>
         <ul>
-          <li><a href="#progetti">Progetti</a></li>
           <li><a href="#chi-sono">Chi sono</a></li>
+          <li><a href="#progetti">Progetti</a></li>
           <li><a href="#approccio">Approccio</a></li>
           <li><a href="#competenze">Competenze</a></li>
           <li><a href="#percorso">Percorso</a></li>
@@ -74,27 +74,30 @@
             <a class="project-card project-card--nutella" href="progetti/nutella-vegan.html">
               <span class="project-card-body">
                 <span class="project-card-title">Marketing strategy: Nutella® Vegan</span>
-                <span class="project-card-more">Scopri il progetto <span aria-hidden="true">→</span></span>
+                <span class="project-card-more card-link">Dettagli <span aria-hidden="true">→</span></span>
               </span>
-              <img class="project-card-img" src="assets/img/nutella-vegan.png" width="612" height="612" alt="" loading="lazy" decoding="async">
+              <img class="project-card-img" src="assets/img/nutella-vegan-card.png" width="420" height="540" alt="" loading="lazy" decoding="async">
             </a>
           </li>
           <li class="reveal">
             <a class="project-card project-card--editorial" href="progetti/comunicazione-editoriale.html">
               <span class="project-card-body">
                 <span class="project-card-title">Comunicazione editoriale</span>
-                <span class="project-card-more">Scopri il progetto <span aria-hidden="true">→</span></span>
+                <span class="project-card-more card-link">Dettagli <span aria-hidden="true">→</span></span>
               </span>
-              <img class="project-card-img" src="assets/img/newspapers.png" width="800" height="532" alt="" loading="lazy" decoding="async">
+              <picture class="project-card-picture">
+                <source media="(min-width: 961px)" srcset="assets/img/newspapers-card-wide.png" width="500" height="532">
+                <img class="project-card-img" src="assets/img/newspapers-card.png" width="440" height="516" alt="" loading="lazy" decoding="async">
+              </picture>
             </a>
           </li>
           <li class="reveal">
             <a class="project-card project-card--science" href="progetti/comunicazione-scientifica.html">
               <span class="project-card-body">
                 <span class="project-card-title">Comunicazione scientifica e di prodotto</span>
-                <span class="project-card-more">Scopri il progetto <span aria-hidden="true">→</span></span>
+                <span class="project-card-more card-link">Dettagli <span aria-hidden="true">→</span></span>
               </span>
-              <img class="project-card-img" src="assets/img/dotted-globe.png" width="800" height="800" alt="" loading="lazy" decoding="async">
+              <img class="project-card-img" src="assets/img/earth-card.png" width="500" height="500" alt="" loading="lazy" decoding="async">
             </a>
           </li>
         </ul>
@@ -145,25 +148,21 @@
 
           <div class="tab-panel" role="tabpanel" id="panel-design" aria-labelledby="tab-design" tabindex="0">
             <ul class="chips" role="list">
-              <li>Layout &amp; composizione grafica</li>
               <li>Storyboarding</li>
-              <li>Typography</li>
+              <li>Copywriting</li>
               <li>Information design</li>
-              <li>Grafica per social media</li>
-              <li>Video editing</li>
+              <li>Creazione contenuti multimediali</li>
             </ul>
           </div>
           <div class="tab-panel" role="tabpanel" id="panel-marketing" aria-labelledby="tab-marketing" tabindex="0" hidden>
             <ul class="chips" role="list">
-              <li>Piano di marketing</li>
-              <li>Strategia omnicanale</li>
-              <li>Customer journey</li>
-              <li>Social media marketing</li>
+              <li>Strategia marketing omnicanale</li>
+              <li>Social media management</li>
               <li>SEO / SEM</li>
               <li>Email marketing</li>
+              <li>Progettazione brand identity</li>
               <li>Display advertising</li>
               <li>Analisi dati &amp; KPI</li>
-              <li>Marketing generativo</li>
             </ul>
           </div>
           <div class="tab-panel" role="tabpanel" id="panel-strumenti" aria-labelledby="tab-strumenti" tabindex="0" hidden>
@@ -173,7 +172,12 @@
               <li>Google Ads</li>
               <li>Google Search Console</li>
               <li>Large Language Models</li>
-              <li>Prompt engineering</li>
+              <li>Meta Business Suite</li>
+              <li>LinkedIn Analytics</li>
+              <li>Microsoft PowerPoint</li>
+              <li>Microsoft Clipchamp</li>
+              <li>Adobe Photoshop</li>
+              <li>Mailchimp</li>
             </ul>
           </div>
         </div>
@@ -200,7 +204,7 @@
               <p class="tl-tag tl-tag--project">Progetto universitario</p>
               <h3 class="tl-title">Marketing strategy: Nutella® Vegan</h3>
               <p>Piano di marketing per il lancio ipotetico di una variante vegana di Nutella® sul mercato italiano.</p>
-              <a class="tl-link" href="progetti/nutella-vegan.html">Esplora il progetto <span aria-hidden="true">→</span></a>
+              <a class="card-link" href="progetti/nutella-vegan.html">Dettagli <span aria-hidden="true">→</span></a>
             </article>
           </li>
           <li class="tl-item reveal">
@@ -209,7 +213,7 @@
               <p class="tl-tag tl-tag--work">Tirocinio · Comunicazione editoriale</p>
               <h3 class="tl-title">Post Editori</h3>
               <p>Contenuti social per le testate economiche online del gruppo e redesign del template grafico.</p>
-              <a class="tl-link" href="progetti/comunicazione-editoriale.html">Vai all’esperienza <span aria-hidden="true">→</span></a>
+              <a class="card-link" href="progetti/comunicazione-editoriale.html">Dettagli <span aria-hidden="true">→</span></a>
             </article>
           </li>
           <li class="tl-item reveal">
@@ -226,7 +230,7 @@
               <p class="tl-tag tl-tag--work">Comunicazione scientifica e di prodotto</p>
               <h3 class="tl-title">Meteorological Environmental Earth Observation</h3>
               <p>Strategie comunicative per prodotti e servizi legati all’Osservazione della Terra.</p>
-              <a class="tl-link" href="progetti/comunicazione-scientifica.html">Vai all’esperienza <span aria-hidden="true">→</span></a>
+              <a class="card-link" href="progetti/comunicazione-scientifica.html">Dettagli <span aria-hidden="true">→</span></a>
             </article>
           </li>
           <li class="tl-item reveal">
