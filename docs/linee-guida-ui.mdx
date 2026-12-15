@@ -46,11 +46,23 @@ I valori di riferimento sono definiti come variabili CSS in cima a `css/style.cs
 | `--ink` | `#141a33` | Testo principale e titoli di sezione |
 | `--ink-soft` | `#4a5170` | Testo di corpo nelle card e nei paragrafi |
 | `--ink-muted` | `#5f6684` | Date, didascalie, note, testi secondari |
+| `--gray-600` | `#62656e` | Voci non selezionate del selettore delle Competenze |
 | `--line` | `#e3e6f3` | Bordi di card e separatori |
-| `--bg` | `#f4f5fc` | Sfondo delle sezioni alternate |
+| `--bg` | `#f4f5fc` | Base dello sfondo di pagina |
 | `--surface` | `#ffffff` | Card e sezioni bianche |
 
-Le sezioni della landing alternano `--bg` e `--surface` per separarsi senza linee divisorie.
+### Spazio tra le sezioni
+
+- Nelle pagine progetto lo spazio vuoto tra due sezioni è **sempre lo stesso**: ogni sezione ha `--section-y` sopra e sotto (da 4 a 7,5 rem). Anche l'intestazione colorata usa `--section-y` come margine inferiore, così il primo stacco è uguale agli altri (240 px a 1440 px di larghezza).
+- Nella landing lo spazio varia di proposito, perché ogni sezione riempie uno schermo e centra i contenuti in altezza.
+
+### Sfondo e vetro
+
+- **Sfondo unico per tutta la pagina**, fisso dietro ai contenuti: grandi macchie di colore molto sfumate che riprendono in toni delicati la palette dell'hero (`--tint-periwinkle` #808EF6, `--tint-sky` #9EBBFE, `--tint-ice` #AFE3FE, `--tint-mint` #F4FFFD) su `--bg`. Le sezioni sono trasparenti: non ci sono stacchi tra una sezione e l'altra.
+- Le opacità delle macchie sono tarate perché il testo secondario (`--ink-muted`) resti ≥ 4,5:1 anche nel punto più colorato (minimo misurato 4,51:1). Se si intensifica lo sfondo, va ricalcolato.
+- L'intestazione delle pagine progetto mantiene il suo gradiente, più intenso in alto, che si dissolve **molto progressivamente** nello sfondo della pagina: una maschera piena fino al 20% dell'altezza, poi una curva ease-in-out (`--hero-fade`) che arriva a trasparente sul bordo inferiore, senza un punto in cui la sfumatura inizi o finisca in modo visibile.
+- **Vetro:** tutte le componenti appoggiate sullo sfondo (card dei progetti, dell'Approccio, della timeline, etichette e schede delle competenze, grafici, card del marketing mix, pilastri, carosello a fasi, card "Precedente / Successivo", riquadri dell'intestazione) usano `--glass` (bianco al 55%), `--glass-blur` (`saturate(160%) blur(14px)`, come l'header) e un bordo chiaro `--glass-border`. Elementi selezionati o in primo piano usano `--glass-strong` (78%). La regola è in fondo a `style.css`.
+- **Eccezione:** il menu a tendina su mobile resta bianco pieno, perché dentro l'header il vetro non sfocherebbe la pagina e il testo sottostante trasparirebbe.
 
 ### Gradiente del brand
 
@@ -69,12 +81,13 @@ Non va usato come colore di testo su fondo chiaro: il tratto ciano non ha contra
 ## 3. Tipografia
 
 - **Famiglia:** solo font di sistema (`Avenir Next`, `Avenir`, `Segoe UI`, `Helvetica Neue`, `system-ui`…). Nessun web font.
-- **Corpo del testo:** 17 px (`1.0625rem`), interlinea 1,65.
+- **Scala fluida:** la dimensione base (`html`) è 16 px fino a 1440 px di larghezza, poi cresce in proporzione fino a 23 px a 2560 px e oltre. Tutte le misure in `rem` (testi, contenitore, header) scalano insieme, così le pagine non restano vuote sui monitor grandi. Le nuove misure di layout vanno quindi espresse in `rem`, non in px.
+- **Corpo del testo:** 17 px (`1.0625rem`) alla dimensione base, interlinea 1,65.
 - **Titoli:** peso 700, spaziatura tra lettere negativa (da `-.01em` a `-.035em`, più stretta quanto più grande è il testo).
 - **Dimensioni fluide:** i titoli usano `clamp()` per scalare con lo schermo.
 - **Dimensione minima: 12 px** (`.75rem`), anche per etichette in maiuscolo.
 - **Etichette in maiuscolo** (tipi nella timeline, campi nei riquadri delle pagine progetto): 12 px, peso 700, spaziatura `.14em`.
-- **Lunghezza delle righe:** paragrafi entro 52–70 caratteri (`max-width` in `ch`).
+- **Lunghezza delle righe:** nella landing i paragrafi restano entro 52–70 caratteri (`max-width` in `ch`). Nei case study i paragrafi occupano tutta la larghezza disponibile (della pagina o della colonna), con il margine laterale dato da `.container`.
 
 | Elemento | Dimensione |
 |---|---|
@@ -93,7 +106,7 @@ Non va usato come colore di testo su fondo chiaro: il tratto ciano non ha contra
 
 ## 4. Layout
 
-- **Contenitore:** larghezza massima 1120 px, margini laterali fluidi (da 1,25 a 2,5 rem).
+- **Contenitore:** larghezza massima 70 rem (1120 px alla dimensione base, circa 1610 px a 2560 px), margini laterali fluidi (da 1,25 a 2,5 rem).
 - **Angoli:** 10 px (piccoli elementi), 18 px (card), 28 px (immagini grandi). Etichette e schede sono a pillola.
 - **Ombre:** tre livelli (`--shadow-sm`, `--shadow`, `--shadow-lg`) tinti di blu notte, mai neri.
 
@@ -121,7 +134,7 @@ Non va usato come colore di testo su fondo chiaro: il tratto ciano non ha contra
 
 ### Header
 
-- Fisso in alto, alto 68 px.
+- Fisso in alto, alto 4,25 rem (68 px alla dimensione base).
 - **Sfondo chiaro** semitrasparente con sfocatura (`rgba(255,255,255,.82)` + `backdrop-filter`).
 - Nella landing, **solo con JavaScript attivo e solo in cima alla pagina**, diventa trasparente sopra l'hero; torna chiaro appena si scorre. Senza JavaScript resta sempre chiaro.
 - Nelle pagine progetto è sempre chiaro.
@@ -176,6 +189,8 @@ Da usare per ogni link testuale dentro una card, in tutte le pagine:
 ### Competenze
 
 - Schede (Design, Marketing, Strumenti) accessibili da tastiera con le frecce ←/→, Home e Fine.
+- Selettore in vetro con ombra `--shadow-sm`: la scheda selezionata è bianca piena con testo `--blue-600`, le altre sono grigie (`--gray-600`, #62656e, contrasto ≥ 5:1) e si scuriscono all'hover.
+- Le etichette hanno la stessa ombra `--shadow-sm` delle altre card della pagina.
 - Le etichette delle competenze sono **informative: nessun effetto all'hover**.
 
 ### Timeline del Percorso
@@ -184,6 +199,22 @@ Da usare per ogni link testuale dentro una card, in tutte le pagine:
 - Data a sinistra (sopra la card su mobile), pallino sulla linea, card a destra.
 - Card **non cliccabili**: nessun effetto all'hover, nemmeno sul pallino. Solo i link interni (`.card-link`) reagiscono.
 - Colori delle etichette per tipo: corallo per la formazione, viola per i progetti universitari, blu per le esperienze di lavoro.
+
+### Componenti dei case study (pagine progetto)
+
+Introdotti con la pagina Nutella® Vegan, da riusare nelle altre pagine progetto:
+
+- **Citazione in evidenza** (`.callout`): filetto blu di 4 px a sinistra, testo in grassetto blu notte. Una per sezione al massimo, per il messaggio chiave.
+- **Elenco titolo + descrizione** (`.case-points`): titoli brevi in blu notte, descrizioni in `--ink-soft`.
+- **Card con icona** (`.pillars`): per tre o quattro concetti chiave paralleli. Card su sfondo `--bg`, senza ombra né hover (non sono cliccabili), con un'icona SVG a tratto (blu `--blue-600`, spessore 1,6) dentro un cerchio bianco, titolo in blu notte e testo con **le parole chiave in grassetto**. Compaiono in sequenza allo scroll. Sotto i 960 px si impilano.
+- **Carosello a fasi** (`.journey`): per un percorso in più tappe (es. customer journey). Una fase alla volta, scelta da un indicatore a tappe numerate unite da un tratto (blu per le tappe già percorse) e da due frecce, disattivate alla prima e all'ultima fase; su touch si scorre col dito. Ogni fase ha un'illustrazione a sinistra su sfondo `--bg`, titolo, obiettivo e le idee in **lista numerata** (01, 02, 03). All'ingresso l'illustrazione entra da sinistra e le idee compaiono in sequenza. È un gruppo di tab accessibili (frecce da tastiera, Home/Fine); senza JavaScript le fasi restano tutte visibili una sotto l'altra. Su mobile l'indicatore mostra solo il nome della fase corrente.
+- **Carosello di schermate** (`.cf`, "coverflow"): per mostrare più schermate di app o siti. La schermata attiva è al centro in primo piano; le due vicine stanno ai lati, più piccole (80%) e schiarite (opacità 40%, meno saturate); le altre sono nascoste dietro. Titolo e descrizione della schermata attiva compaiono **in alto, centrati**, con una breve dissolvenza a ogni cambio. Si naviga con frecce, puntini (quello attivo si allunga), clic su una schermata laterale, frecce da tastiera e scorrimento col dito; il giro è circolare. Gli screenshot sono piatti, dentro una cornice iPhone disegnata in CSS (bordo `--ink`, Dynamic Island). Le schermate laterali possono uscire dal contenitore e si tagliano al bordo della pagina, senza scroll orizzontale. Senza JavaScript le schermate sono in riga con il testo sotto ciascuna.
+  - Nella sezione "Dal packaging alla community" la frase chiave sta **in alto, al centro**, con la stessa dimensione del paragrafo introduttivo (`.case-lead`), in grassetto `--navy-800`. Sotto, su una riga, ci sono il barattolo, una freccia orizzontale a tratto blu e il carosello. Il carosello è una sottogriglia (titolo, schermate, controlli), così barattolo e freccia si centrano **esattamente sulle schermate**. La didascalia del barattolo non conta nell'altezza. Sotto i 960 px tutto si impila e la freccia punta verso il basso.
+- **Marketing mix** (`.mix`): quattro card attorno al cerchio con l'immagine del prodotto. Quando il cerchio è al centro (sopra i 960 px), ogni card è collegata al cerchio da una **spezzata in due tratti**: un tratto orizzontale dal bordo interno della card, poi un tratto obliquo (36°) che scende verso il cerchio (o sale, per le card in basso) e termina con un punto sul bordo, a 30° dall'orizzontale. Le linee sono disegnate da `main.js` e senza JavaScript non compaiono.
+- **Illustrazioni**: stile flat di unDraw, ricolorate sulla palette del sito (blu `--blue-600`, neri in `--ink`/`--navy-800`, grigi in `--line`/lavanda). Sono decorative: `alt=""`.
+- **Numeri chiave** (`.stats`): cifra grande in `--blue-600`, etichetta in grassetto accanto.
+- **Grafici** (`.chart`): card bianca con titolo e descrizione di cosa misura. Le card sono disposte a **bento** su due colonne (5 : 7): a sinistra i due grafici di partenza impilati, a destra il grafico che li incrocia, alto quanto entrambi; sotto, a tutta larghezza, il grafico conclusivo. Sotto i 960 px si impilano nell'ordine di lettura. Nei grafici di un case study si usano solo i colori del brand raccontato: per Nutella® rosso `--chart-red` (#E2001A) e nero `--chart-black` (#1D1D1B). Il radar a serie singola è rosso; nelle barre Nutella® è nera e i concorrenti rossi; nel radar a più serie, per analogia con le barre, Nutella® è sempre nera, un solo concorrente alla volta è rosso (scelto con i pulsanti "Confronta con") e gli altri sono grigi, senza punti. Nei radar le linee sono sottili (1,25 px, 0,75 px per le serie grigie) e i punti piccoli (raggio 2,5–3), così i valori vicini restano distinguibili. Dove le serie sono più di una, le percentuali sono scritte: sopra ogni colonna (su mobile senza il simbolo %), e sotto le etichette del radar nel colore della rispettiva serie, separate da `/`. I grafici a barre e a colonne **non hanno mai linee di griglia né scale con le decine percentuali**: i valori sono scritti direttamente sulle barre e resta solo la linea di base. Le etichette sono in HTML, così restano leggibili quando il grafico si rimpicciolisce. Al passaggio del mouse il tooltip mostra solo il numero di intervistati; per gli screen reader ogni grafico ha una descrizione con tutti i valori.
+- **Selettore a schermate** (`.screen-tab`): riquadri blu cliccabili; quello selezionato diventa bianco con bordo blu. Senza JavaScript tutti i contenuti restano visibili.
 
 ### Footer
 
